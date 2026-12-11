@@ -1323,3 +1323,84 @@ textarea.input{font-family:var(--font-hand);font-weight:700;font-size:15.5px;lin
 }
 .date-show{font-size:15px}
 @media (max-width:365px){.date-show{font-size:14px}}
+
+/* ==================================================================
+   타이포 통일 — 손글씨 폰트 대신 깔끔한 둥근 산세리프 한 종류
+   ================================================================== */
+:root{
+  --font-body:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --font-title:var(--font-body);
+  --font-hand:var(--font-body);
+}
+body{letter-spacing:-.005em}
+
+/* 제목 · 큰 숫자 */
+.hero-name{font-family:var(--font-body);font-weight:800;font-size:20px;line-height:1.2;letter-spacing:-.02em}
+.hero-date{font-family:var(--font-body);font-weight:700;font-size:12.5px;letter-spacing:-.01em;color:#8B6F7B}
+.hero-name span::after{height:6px;opacity:.5}
+.section-head h2{font-family:var(--font-body);font-weight:800;font-size:15.5px;letter-spacing:-.02em}
+.section-head h2 .h-emo{font-size:13px}
+.section-head .count{font-family:var(--font-body);font-weight:700;font-size:11.5px;letter-spacing:-.01em}
+.cal-title{font-family:var(--font-body);font-weight:800;font-size:15px;letter-spacing:-.01em}
+.dp-date{font-family:var(--font-body);font-weight:800;font-size:13.5px;letter-spacing:-.01em}
+.dd-badge{font-family:var(--font-body);font-weight:800;font-size:12.5px;letter-spacing:-.01em;padding:1px 8px 2px}
+.progress-top b{font-family:var(--font-body);font-weight:800;font-size:14px;letter-spacing:-.01em}
+.progress-foot b,.progress-foot span{font-family:var(--font-body);font-size:10.5px;font-weight:700}
+.routine-sum .v{font-family:var(--font-body);font-weight:800;letter-spacing:-.01em}
+.routine-strip p{font-family:var(--font-body);font-size:11.8px;font-weight:700}
+.routine-strip p b{font-family:var(--font-body);font-weight:800;font-size:13.5px}
+.sample-banner{font-family:var(--font-body);font-size:11.8px;font-weight:600}
+.sample-banner button{font-family:var(--font-body);font-size:11.5px;font-weight:800}
+
+/* 말풍선 */
+.speech{font-family:var(--font-body);font-size:12.8px;font-weight:600;line-height:1.45;letter-spacing:-.01em}
+.speech b{font-family:var(--font-body);font-weight:800;font-size:14px}
+
+/* 시트 · 폼 */
+.sheet h2{font-family:var(--font-body);font-weight:800;font-size:18px;letter-spacing:-.02em}
+.sheet-sub{font-family:var(--font-body);font-size:11.5px;font-weight:600}
+.field > label,.field-label{font-family:var(--font-body);font-size:11.5px;font-weight:700}
+.input{font-family:var(--font-body);font-size:16px;font-weight:600}
+textarea.input{font-family:var(--font-body);font-size:15px;font-weight:500;line-height:1.6}
+.btn{font-family:var(--font-body);font-weight:800;font-size:15px;letter-spacing:-.01em}
+.date-quick button{font-family:var(--font-body);font-size:11.5px;font-weight:700}
+.date-show{font-family:var(--font-body);font-size:13.5px;font-weight:700}
+.set-title{font-family:var(--font-body);font-weight:800;font-size:14px}
+.set-btn{font-size:13px}
+.set-note{font-family:var(--font-body);font-size:11px;font-weight:500;line-height:1.5;color:#A38E96}
+.confirm h3{font-family:var(--font-body);font-weight:800;font-size:16px}
+.confirm p{font-size:12px;font-weight:500}
+.ios-tip{font-size:11.5px;font-weight:500;line-height:1.55}
+.memo-item p{font-family:var(--font-body);font-size:12.5px;font-weight:500;line-height:1.55;color:#57434A}
+.memo-item .m-date{font-family:var(--font-body);font-size:9.5px;font-weight:700;letter-spacing:0}
+.cal-today-btn{font-weight:800}
+.rep-chip{font-weight:800}
+.dd-row .dd-name{font-size:12.5px}
+.dd-row .dd-sub{font-weight:600}
+.todo-text{font-weight:600;font-size:12.8px}
+.routine-row .r-text{font-weight:600;font-size:12.8px}
+.chip-mini{font-weight:800}
+.memo-empty,.day-empty{font-weight:600}
+.todo-empty p{font-weight:500}
+
+@media (max-width:365px){
+  .hero-name{font-size:18.5px}
+  .section-head h2{font-size:14.5px}
+  .dd-badge{font-size:12px}
+  .cal-title{font-size:14px}
+  .date-show{font-size:13px}
+  .speech{font-size:12.3px}
+  .memo-item p{font-size:12px}
+}
+@media (max-width:340px){
+  .hero-name{font-size:17.5px}
+  .section-head h2{font-size:14px}
+  .routine-strip p{font-size:11.2px}
+}
+
+/* 남은 굵기 정리 */
+b,strong{font-weight:800}
+.cal-num{font-weight:700;font-size:11px;letter-spacing:-.02em}
+.cal-dow span{font-weight:800}
+.todo-empty p b,.day-empty b,.yay p b,.routine-strip p b,.day-panel-head .dp-sum b{font-weight:800}
+.day-panel-head .dp-sum b{font-size:12px}
