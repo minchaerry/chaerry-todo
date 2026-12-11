@@ -25,10 +25,11 @@
 
 ```
 index.html      화면 뼈대 · 손그림 필터(SVG)
-styles.css      파스텔 크레용 테마 3종 + 컴포넌트
+styles.css      파스텔 크레용 테마 3종 + 컴포넌트 (폰트: 온글잎 박다현체)
 app.js          상태·화면·저장(localStorage: cute-todo-v1)
 manifest.json   PWA 매니페스트
 sw.js           오프라인 캐시(서비스 워커)
+fonts/          온글잎 박다현체 웹폰트(woff2, 오프라인 캐시 대상)
 icons/          앱 아이콘 · 마스코트 4종 PNG
 tools/          아이콘 생성 스크립트
 ```

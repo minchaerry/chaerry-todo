@@ -1,11 +1,12 @@
 /* 채리 투두 캘린더 — service worker */
-const VERSION = 'chaerry-todo-v1';
+const VERSION = 'chaerry-todo-v2';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.json',
+  './fonts/Ownglyph_ParkDaHyun.woff2',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
@@ -38,7 +39,7 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return; // 폰트 등 외부 리소스는 그대로
+  if (url.origin !== location.origin) return; // 외부 리소스는 그대로
 
   if (req.mode === 'navigate') {
     event.respondWith(
