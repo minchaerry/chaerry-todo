@@ -1422,3 +1422,144 @@ b,strong{font-weight:400}
   -webkit-text-stroke:.24px currentColor;
 }
 .hero-name .h-emo,.section-head h2 .h-emo,.h-emo,.emoji{-webkit-text-stroke:0}
+
+/* ==================================================================
+   글자 크기 한 단계 업 (+2px) — 기본 글씨를 조금 더 시원하게
+   ================================================================== */
+body{font-size:17px;line-height:1.48}
+
+/* 상단 · 히어로 */
+.hero-name{font-size:22px}
+.hero-date{font-size:14px}
+.speech{font-size:15px;line-height:1.42}
+.speech b{font-size:16px}
+.progress-wrap{margin-top:12px}
+.progress-top span{font-size:13px}
+.progress-top b{font-size:16px}
+.progress-foot span,.progress-foot b{font-size:12px}
+.progress-foot{margin-top:7px}
+
+/* 탭 */
+.tab{height:34px;padding:0 13px;font-size:15px}
+
+/* 섹션 머리 */
+.section-head h2{font-size:17.5px}
+.section-head h2 .h-emo{font-size:15px}
+.section-head .link{font-size:14px}
+.section-head .count{font-size:13.5px}
+.sample-banner{font-size:13.8px;line-height:1.45}
+.sample-banner button{font-size:13.5px}
+
+/* 디데이 카드 */
+.dday-card{width:138px;padding:11px 12px 12px;gap:4px}
+.dday-card .dd-emoji{font-size:19px}
+.dday-card .dd-title{font-size:14px}
+.dday-card .dd-date{font-size:11.5px}
+.dd-badge{font-size:14.5px;padding:1px 9px 3px}
+.dday-add{width:82px;font-size:12.5px}
+
+/* 할 일 */
+.todo-row{padding:12px 12px 13px}
+.todo-text{font-size:14.8px;line-height:1.38}
+.todo-meta{gap:5px}
+.chip-mini{font-size:12.5px;padding:2.5px 7px}
+.todo-empty p{font-size:14px}
+.todo-empty p b{font-size:16px}
+.routine-strip{padding:11px 13px}
+.routine-strip p{font-size:13.8px}
+.routine-strip p b{font-size:15.5px}
+.routine-strip .rs-go{font-size:13px}
+
+/* 달력 */
+.cal-title{font-size:17px}
+.cal-nav{font-size:21px}
+.cal-today-btn{font-size:12.5px;padding:5px 10px}
+.cal-dow span{font-size:12.5px}
+.cal-cell{min-height:49px;padding:5px 1px 4px}
+.cal-num{font-size:14.5px}
+.cal-heart b{font-size:8.5px}
+.day-panel-head .dp-date{font-size:16px}
+.day-panel-head .dp-sum{font-size:12.5px}
+.day-panel-head .dp-sum b{font-size:14px}
+.day-add{font-size:14.5px;padding:12px}
+.day-empty{font-size:13.5px}
+.day-empty b{font-size:15.5px}
+
+/* 루틴 */
+.routine-sum .k{font-size:13.5px}
+.routine-sum .v{font-size:22px}
+.routine-sum .v small{font-size:13.5px}
+.routine-row .r-text{font-size:14.8px}
+.routine-row .r-sub{font-size:11.5px}
+.routine-row .r-off{font-size:11.5px;padding:4px 8px}
+.rep-chip{font-size:11.5px;padding:4px 8px}
+.yay-emo{font-size:20px}
+.yay p{font-size:14.5px}
+.yay p b{font-size:16px}
+
+/* 디데이 · 메모 탭 */
+.dd-row .dd-name{font-size:14.5px}
+.dd-row .dd-sub{font-size:12.5px}
+.dd-row .dd-ico{font-size:18px}
+.dd-row .dd-pin{font-size:15px}
+.memo-item p{font-size:14.5px}
+.memo-item .m-date{font-size:11.5px}
+.memo-empty{font-size:13.5px}
+.memo-empty b{font-size:15.5px}
+.app-foot{font-size:12.5px}
+.toast{font-size:14.5px}
+
+/* 시트 · 폼 */
+.sheet h2{font-size:20px}
+.sheet h2 .h2-emoji{font-size:19px}
+.sheet-sub{font-size:13.5px}
+.field > label,.field-label{font-size:13.5px}
+.input{font-size:18px}
+textarea.input{font-size:16.5px}
+.chip{font-size:14px;padding:8px 12px}
+.seg button{font-size:13.5px}
+.date-quick button{font-size:13.5px;padding:6px 11px}
+.date-show{font-size:15.5px}
+.date-show .cal-glyph{font-size:14px}
+.btn{font-size:17px}
+.btn-sm{font-size:15.5px}
+.set-title{font-size:16px}
+.set-btn{font-size:15px}
+.set-btn .ico{font-size:16px}
+.set-row .n{font-size:14px}
+.set-note{font-size:13px}
+.set-row.wide .input{font-size:16px}
+.ios-tip{font-size:13.5px}
+.kv{font-size:13.5px}
+.m-pick{font-size:12.5px}
+.th-pick{font-size:12.5px}
+.confirm h3{font-size:18px}
+.confirm p{font-size:14px}
+
+@media (max-width:365px){
+  .hero-name{font-size:20.5px}
+  .hero-date{font-size:13.5px}
+  .speech{font-size:14.2px}
+  .speech b{font-size:15.5px}
+  .tab{font-size:14px;padding:0 11px}
+  .section-head h2{font-size:16.5px}
+  .dd-badge{font-size:14px}
+  .cal-title{font-size:16px}
+  .cal-dow span{font-size:12px}
+  .cal-num{font-size:14px}
+  .date-show{font-size:14.8px}
+  .memo-item p{font-size:14px}
+  .todo-text{font-size:14.2px}
+  .routine-row .r-text{font-size:14.2px}
+  .dday-card{width:130px}
+  .input{font-size:17px}
+}
+@media (max-width:340px){
+  .hero-name{font-size:19.5px}
+  .section-head h2{font-size:16px}
+  .routine-strip p{font-size:13.2px}
+  .chip-mini{font-size:12px}
+  .dday-card{width:124px}
+  .tab{font-size:13.5px;padding:0 10px}
+  .cal-num{font-size:13.5px}
+}

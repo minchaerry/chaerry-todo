@@ -1,9 +1,10 @@
 /* 채리 투두 캘린더 — service worker */
-const VERSION = 'chaerry-todo-v2';
+const VERSION = 'chaerry-todo-v3';
+const CSS_VER = 'styles.css?v=3';
 const SHELL = [
   './',
   './index.html',
-  './styles.css',
+  './' + CSS_VER,
   './app.js',
   './manifest.json',
   './fonts/Ownglyph_ParkDaHyun.woff2',
@@ -34,6 +35,19 @@ self.addEventListener('activate', event => {
   );
 });
 
+/* 네트워크 우선 — 새 CSS/HTML을 바로 받고, 실패하면 캐시로 */
+function networkFirst(req, key) {
+  return fetch(req)
+    .then(res => {
+      if (res && res.status === 200 && res.type === 'basic') {
+        const copy = res.clone();
+        caches.open(VERSION).then(c => c.put(key || req, copy)).catch(() => {});
+      }
+      return res;
+    })
+    .catch(() => caches.match(key || req).then(hit => hit || caches.match(req)));
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -51,6 +65,12 @@ self.addEventListener('fetch', event => {
         })
         .catch(() => caches.match('./index.html').then(hit => hit || caches.match('./')))
     );
+    return;
+  }
+
+  // 스타일은 항상 최신을 우선 (캐시에 옛 CSS가 남아 있어도 즉시 갱신)
+  if (/\.css$/.test(url.pathname)) {
+    event.respondWith(networkFirst(req, req));
     return;
   }
 
