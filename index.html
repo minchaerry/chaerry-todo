@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>나의 투두 캘린더</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EC">
+<meta name="description" content="귀여운 파스텔 투두 캘린더 — 오늘 할 일, 루틴, 디데이를 한눈에.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="투두 캘린더">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="preload" as="image" href="./icons/mascot-cherry.png">
+<link rel="preload" as="image" href="./icons/mascot-dog.png">
+<link rel="preload" as="image" href="./icons/mascot-cat.png">
+<link rel="preload" as="image" href="./icons/mascot-rabbit.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap">
+<link rel="stylesheet" href="./styles.css">
+<script>
+  /* 저장된 테마를 첫 화면 전에 적용해 깜빡임을 막아요 */
+  try {
+    var _s = JSON.parse(localStorage.getItem('cute-todo-v1') || 'null');
+    var _t = _s && _s.profile && _s.profile.theme;
+    if (_t === 'butter' || _t === 'lavender') document.documentElement.setAttribute('data-theme', _t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough-lg" x="-6%" y="-8%" width="112%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough-md" x="-10%" y="-12%" width="120%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.045" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough-sm" x="-18%" y="-18%" width="136%" height="136%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09 0.11" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <button class="icon-btn" id="btnSettings" aria-label="설정과 백업">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 7.1c5.3-.5 10.6-.4 15.7.2M3.9 12c5.6-.3 11.2-.3 16.2.1M4.3 16.8c5.1-.4 10.4-.3 15.5.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="brand-avatar" id="brandAvatar" aria-hidden="true"></div>
+    <button class="icon-btn add-btn" id="btnAdd" aria-label="할 일 추가">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 4.6c-.5 4.9-.4 10 .2 15.6M4.4 11.9c4.9-.4 10-.3 15.4.2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <section class="hero-card" id="hero" aria-label="오늘의 진행률">
+    <div class="hero-top">
+      <div class="hero-title">
+        <span class="hero-date" id="heroDate">오늘</span>
+        <h1 class="hero-name"><span id="titleName">나의 투두 캘린더</span><svg class="title-heart" viewBox="0 0 16 14" aria-hidden="true"><path d="M8 13S1 9 1 4.5C1 1.5 4.5.5 8 4 11.5.5 15 1.5 15 4.5 15 9 8 13 8 13z" fill="#FF97B6"/></svg></h1>
+      </div>
+      <div class="hero-mascot" id="heroMascot" aria-hidden="true"></div>
+    </div>
+    <div class="speech" id="speech"><b>오늘 할 일 3개</b> 남았어요 · 화이팅!</div>
+    <div class="progress-wrap">
+      <div class="progress-top"><span>오늘 진행률</span><b id="progPct" class="hl hl-lemon">0%</b></div>
+      <div class="bar big"><i id="progBar" style="width:0%"></i></div>
+      <div class="progress-foot"><span id="progDone">0 / 0 완료</span><span id="progRoutine">루틴 0 / 0</span></div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="투두 캘린더 메뉴">
+    <button class="tab" data-tab="today">오늘</button>
+    <button class="tab" data-tab="calendar">캘린더</button>
+    <button class="tab" data-tab="routine">루틴</button>
+    <button class="tab" data-tab="dday">D-Day·메모</button>
+  </nav>
+
+  <main class="view" id="view"></main>
+
+  <footer class="app-foot">
+    <span id="footNote">나의 투두 캘린더 · 홈 화면에 추가해서 쓰면 더 편해요</span>
+  </footer>
+</div>
+
+<div id="sheetRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:24px;font-family:sans-serif">자바스크립트를 켜야 투두 캘린더가 열려요.</p></noscript>
+<script src="./app.js"></script>
+</body>
+</html>
