@@ -1563,3 +1563,16 @@ textarea.input{font-size:16.5px}
   .tab{font-size:13.5px;padding:0 10px}
   .cal-num{font-size:13.5px}
 }
+
+/* ==================================================================
+   완료한 일 · 루틴의 취소선 — 손글씨를 덮지 않도록 얇고 옅은 직선으로
+   ================================================================== */
+.todo-row.is-done .todo-text,
+.routine-row.is-done .r-text{
+  color:#8E757F;
+  text-decoration-line:line-through;
+  text-decoration-style:solid;
+  text-decoration-thickness:1.1px;
+  text-decoration-color:rgba(150,120,132,.42);
+  text-decoration-skip-ink:auto;
+}

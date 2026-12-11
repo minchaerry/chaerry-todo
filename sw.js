@@ -1,6 +1,6 @@
 /* 채리 투두 캘린더 — service worker */
-const VERSION = 'chaerry-todo-v3';
-const CSS_VER = 'styles.css?v=3';
+const VERSION = 'chaerry-todo-v4';
+const CSS_VER = 'styles.css?v=4';
 const SHELL = [
   './',
   './index.html',
